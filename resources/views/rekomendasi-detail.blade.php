@@ -6,16 +6,16 @@
     Rekomendasi Menu - {{ $pasien->nama }}
 </h1>
 
-<div class="flex gap-3 mb-6">
+<div class="flex justify-between items-center mb-6">
     <a href="/rekomendasi" class="text-blue-500 hover:text-blue-700">← Kembali</a>
     
     <!-- Generate Ulang Button -->
-    <form action="/rekomendasi/{{ $pasien->id }}/regenerate" method="POST" style="display: inline;">
+    <form action="/rekomendasi/{{ $pasien->id }}/regenerate" method="POST" class="m-0">
         @csrf
         <button type="submit" 
                 class="bg-orange-500 text-white px-4 py-2 rounded hover:bg-orange-600 text-sm"
                 onclick="return confirm('Yakin ingin generate ulang? Data lama akan dihapus.')">
-            🔄 Generate Ulang
+            Generate Ulang
         </button>
     </form>
 </div>
@@ -25,7 +25,7 @@
 <!-- ===================== -->
 <div class="bg-white p-6 rounded shadow mb-6">
 
-    <h2 class="text-lg font-bold mb-3">📊 Total Nutrisi Harian</h2>
+    <h2 class="text-lg font-bold mb-3">Total Nutrisi Harian</h2>
 
     <div class="grid grid-cols-2 gap-4 md:grid-cols-4 gap-2">
 
@@ -77,7 +77,7 @@
 <!-- ===================== -->
 <div class="bg-white p-6 rounded shadow mb-6">
 
-    <h2 class="text-lg font-bold mb-3">⚖️ Perbandingan Kebutuhan vs Menu</h2>
+    <h2 class="text-lg font-bold mb-3">Perbandingan Kebutuhan vs Menu</h2>
 
     <table class="w-full">
         <thead>
@@ -142,7 +142,7 @@
 @if(!empty($validasi))
 <div class="bg-red-100 border border-red-300 text-red-700 p-4 rounded mb-6">
 
-    <b>🚨 Masalah Nutrisi:</b>
+    <b>Masalah Nutrisi:</b>
 
     <ul class="list-disc ml-5 mt-2">
         @foreach($validasi as $v)
@@ -160,7 +160,7 @@
 @if($issuesCount > 0)
 <div class="bg-yellow-100 border border-yellow-300 text-yellow-800 p-4 rounded mb-6 flex items-center justify-between">
     <div>
-        <b>⚠️ Ada {{ $issuesCount }} Menu yang Memerlukan Substitusi Manual</b>
+        <b>Ada {{ $issuesCount }} Menu yang Memerlukan Substitusi Manual</b>
         <p class="text-sm mt-1">Menu ini tidak sesuai dengan diet. Ahli gizi perlu menentukan menu pengganti.</p>
     </div>
     <a href="/rekomendasi-menu-issues?pasien_id={{ $pasien->id }}" class="ml-4 bg-yellow-600 text-white px-4 py-2 rounded hover:bg-yellow-700 whitespace-nowrap">
@@ -175,26 +175,69 @@
 @if(!empty($validasi))
 <div class="bg-blue-100 border border-blue-300 text-blue-700 p-4 rounded mb-6">
 
-    <b>💡 Rekomendasi Perbaikan:</b>
+    <b>Rekomendasi Perbaikan:</b>
 
     <ul class="list-disc ml-5 mt-2">
-
         @foreach($validasi as $v)
+            @php $vLower = strtolower($v); @endphp
 
-            @if(str_contains($v, 'protein'))
-                <li>Tambahkan sumber protein seperti ayam, telur, ikan, atau tempe</li>
+            @if(str_contains($vLower, 'protein'))
+                @if(str_contains($vLower, 'kurang'))
+                    <li>Tambahkan sumber protein seperti ayam, telur, ikan, atau tempe</li>
+                @else
+                    <li>Kurangi porsi lauk hewani atau nabati (sumber protein)</li>
+                @endif
             @endif
 
-            @if(str_contains($v, 'karbohidrat'))
-                <li>Kurangi makanan tinggi karbohidrat</li>
+            @if(str_contains($vLower, 'karbohidrat'))
+                @if(str_contains($vLower, 'kurang'))
+                    <li>Tambahkan porsi nasi, kentang, atau sumber karbohidrat lainnya</li>
+                @else
+                    <li>Kurangi makanan tinggi karbohidrat (seperti porsi nasi)</li>
+                @endif
             @endif
 
-            @if(str_contains($v, 'lemak'))
-                <li>Kurangi makanan berlemak / gorengan</li>
+            @if(str_contains($vLower, 'lemak'))
+                @if(str_contains($vLower, 'kurang'))
+                    <li>Tambahkan menu masakan yang ditumis atau digoreng secara wajar</li>
+                @else
+                    <li>Kurangi makanan berlemak / gorengan dan pilih metode rebus/kukus</li>
+                @endif
+            @endif
+
+            @if(str_contains($vLower, 'serat'))
+                @if(str_contains($vLower, 'kurang'))
+                    <li>Perbanyak porsi sayuran atau buah-buahan untuk memenuhi kebutuhan serat</li>
+                @else
+                    <li>Kurangi sayuran kasar dan pilih makanan rendah serat sesuai kebutuhan diet</li>
+                @endif
+            @endif
+
+            @if(str_contains($vLower, 'gula'))
+                @if(str_contains($vLower, 'kurang'))
+                    <li>Tambahkan sedikit sumber energi atau gula alami</li>
+                @else
+                    <li>Hindari bumbu manis (seperti kecap manis/gula merah) dan pilih makanan rendah gula</li>
+                @endif
+            @endif
+
+            @if(str_contains($vLower, 'natrium'))
+                @if(str_contains($vLower, 'kurang'))
+                    <li>Pastikan penggunaan garam seimbang pada masakan</li>
+                @else
+                    <li>Kurangi penggunaan garam, kecap, saus, dan penyedap rasa (Diet Rendah Garam)</li>
+                @endif
+            @endif
+
+            @if(str_contains($vLower, 'kalori'))
+                @if(str_contains($vLower, 'kurang'))
+                    <li>Tingkatkan porsi makan secara keseluruhan untuk memenuhi kalori</li>
+                @else
+                    <li>Kurangi porsi makan atau pilih menu yang lebih rendah kalori</li>
+                @endif
             @endif
 
         @endforeach
-
     </ul>
 
 </div>
@@ -242,7 +285,7 @@
                 <td>
                     @if($statusDb != 'direkomendasikan' && $statusDb === 'terindikasi_alergi')
                         <span class="px-3 py-1 rounded-full text-sm font-semibold bg-red-500 text-white">
-                            ⚠️ Terindikasi Alergi
+                            Terindikasi Alergi
                         </span>
                     @elseif($statusDb === 'direkomendasikan' || is_null($statusDb))
                         @if($isSubstituted)
@@ -252,7 +295,7 @@
                         @endif
                     @elseif($statusDb === 'tidak_sesuai_diet')
                         <span class="px-3 py-1 rounded-full text-sm font-semibold bg-yellow-200 text-yellow-900">
-                            ⚠️ Tidak Sesuai Diet
+                            Tidak Sesuai Diet
                         </span>
                     @else
                         <span class="text-gray-600 font-semibold">-</span>
@@ -312,7 +355,7 @@
                 <td>
                     @if($statusDb != 'direkomendasikan' && $statusDb === 'terindikasi_alergi')
                         <span class="px-3 py-1 rounded-full text-sm font-semibold bg-red-500 text-white">
-                            ⚠️ Terindikasi Alergi
+                            Terindikasi Alergi
                         </span>
                     @elseif($statusDb === 'direkomendasikan' || is_null($statusDb))
                         @if($isSubstituted)
@@ -322,7 +365,7 @@
                         @endif
                     @elseif($statusDb === 'tidak_sesuai_diet')
                         <span class="px-3 py-1 rounded-full text-sm font-semibold bg-yellow-200 text-yellow-900">
-                            ⚠️ Tidak Sesuai Diet
+                            Tidak Sesuai Diet
                         </span>
                     @else
                         <span class="text-gray-600 font-semibold">-</span>
@@ -343,10 +386,10 @@
 
 
 <!-- ===================== -->
-<!-- MENU MALAM -->
+<!-- MENU SORE -->
 <!-- ===================== -->
 <div class="bg-white p-4 rounded shadow">
-    <h2 class="text-xl font-bold mb-4 text-blue-600">Menu Malam</h2>
+    <h2 class="text-xl font-bold mb-4 text-blue-600">Menu Sore</h2>
 
     <table class="w-full">
         <thead>
@@ -358,11 +401,11 @@
         </thead>
         <tbody>
             @php
-                $detailMalam = $rekomendasiDetails->get('malam', collect());
+                $detailSore = $rekomendasiDetails->get('sore', collect());
             @endphp
-            @foreach (($data['malam'] ?? []) as $index => $item)
+            @foreach (($data['sore'] ?? []) as $index => $item)
                 @php
-                    $detail = $detailMalam->get($index);
+                    $detail = $detailSore->get($index);
                     $statusDb = $detail ? $detail->status : $item['status'];
                     $isSubstituted = $detail ? $detail->is_substituted : false;
                     $resepOriginalName = $detail && $detail->resepOriginal ? $detail->resepOriginal->nama_resep : null;
@@ -382,7 +425,7 @@
                 <td>
                     @if($statusDb != 'direkomendasikan' && $statusDb === 'terindikasi_alergi')
                         <span class="px-3 py-1 rounded-full text-sm font-semibold bg-red-500 text-white">
-                            ⚠️ Terindikasi Alergi
+                            Terindikasi Alergi
                         </span>
                     @elseif($statusDb === 'direkomendasikan' || is_null($statusDb))
                         @if($isSubstituted)
@@ -392,7 +435,7 @@
                         @endif
                     @elseif($statusDb === 'tidak_sesuai_diet')
                         <span class="px-3 py-1 rounded-full text-sm font-semibold bg-yellow-200 text-yellow-900">
-                            ⚠️ Tidak Sesuai Diet
+                            Tidak Sesuai Diet
                         </span>
                     @else
                         <span class="text-gray-600 font-semibold">-</span>

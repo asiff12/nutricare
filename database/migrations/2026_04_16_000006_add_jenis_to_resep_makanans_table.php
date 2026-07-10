@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('resep_makanans', function (Blueprint $table) {
-            $table->enum('jenis', ['lauk', 'karbo', 'sayur', 'buah'])->default('lauk')->after('nama_resep')->comment('Jenis makanan');
+            $table->enum('jenis', ['lauk', 'karbo', 'sayur', 'buah', 'snack'])->default('lauk')->after('nama_resep')->comment('Jenis makanan');
         });
     }
 

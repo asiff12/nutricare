@@ -1,0 +1,311 @@
+✅ SISTEM SUBSTITUSI BAHAN DASAR - UPDATE LENGKAP
+═══════════════════════════════════════════════════════════════════════════
+
+📊 PERUBAHAN OUTPUT FORMAT
+═══════════════════════════════════════════════════════════════════════════
+
+SEBELUMNYA (Menu-based):
+────────────────────────
+Form menampilkan:
+  ☐ Ayam Semur        ← MENU LENGKAP (bukan bahan dasar)
+  ☐ Ikan Masak Sarden
+  ☐ Tahu Opor
+
+Output:
+  Ayam Semur          ← MENU SAJA (tidak menunjukkan apa yang disubstitusi)
+
+
+SEKARANG (Ingredient-based): ✨
+────────────────────────────────
+Form menampilkan:
+  ☐ Ayam              ← BAHAN DASAR SAJA
+  ☐ Ikan
+  ☐ Tahu
+
+Output:
+  Telur Fuyung Hai (bahan substitusi: Ikan)
+  ↑ MENU ASLI          ↑ BAHAN YANG DIGANTI
+
+═══════════════════════════════════════════════════════════════════════════
+
+🎯 ALUR SISTEM YANG DIPERBARUI
+═══════════════════════════════════════════════════════════════════════════
+
+SKENARIO: Pasien A Alergi Telur
+
+1. MENU DITAMPILKAN
+   ├─ Pagi: Telur Fuyung Hai (mengandung: Telur, Minyak, Bawang)
+   ├─ Siang: Ayam Semur ✓
+   └─ Malam: Tahu Goreng ✓
+
+2. DETEKSI ALERGI
+   └─ Telur Fuyung Hai mengandung Telur → ⚠️ ALERGEN
+      Status: "Terindikasi Alergi"
+
+3. KLIK "GANTI BAHAN"
+   └─ Form terbuka: /substitusi?pasien_id=1&rekomendasi_detail_id=5
+
+4. FORM MENAMPILKAN PILIHAN BAHAN DASAR
+   ┌─────────────────────────────────────┐
+   │ Bahan Alergi: Telur                 │
+   │                                     │
+   │ Pilih bahan pengganti:              │
+   │ ☐ Ayam      ← BAHAN DASAR SAJA      │
+   │ ☐ Ikan      ← BUKAN "Ikan Masak..." │
+   │ ☐ Tahu      ← BUKAN "Tahu Opor"     │
+   └─────────────────────────────────────┘
+
+5. AHLI GIZI MEMILIH
+   └─ Pilih: ☑ Ikan (ID: 11)
+
+6. DATA DISIMPAN
+   ├─ is_substituted: true
+   ├─ substitusi_data: [11]  ← JSON Array ID Bahan
+   └─ catatan: "Substitusi ke bahan dasar: Ikan"
+
+7. OUTPUT DI DASHBOARD
+   └─ ✓ Telur Fuyung Hai (bahan substitusi: Ikan)
+      ↑ MENU ASLI          ↑ BAHAN PENGGANTI
+
+═══════════════════════════════════════════════════════════════════════════
+
+📝 FILES YANG DIUPDATE
+═══════════════════════════════════════════════════════════════════════════
+
+✅ 1. app/Http/Controllers/SubstitusiController.php
+   ├─ index() method: 
+   │  ├─ Ambil BAHAN DASAR saja (nama_bahan)
+   │  ├─ Format: ['id', 'nama', 'kelompok_protein']
+   │  └─ Bukan menu lengkap lagi
+   │
+   └─ store() method:
+      ├─ Ambil nama bahan dari ID yang dipilih
+      ├─ Simpan: substitusi_data = JSON array ID
+      ├─ Simpan: catatan = "Substitusi ke bahan dasar: [nama-nama]"
+      └─ Redirect ke rekomendasi dengan success message
+
+✅ 2. resources/views/substitusi/index.blade.php
+   ├─ Tampilkan "Bahan Alergi: Telur" (bukan menu)
+   ├─ Form menampilkan: Ayam, Ikan, Tahu (bukan menu)
+   └─ Button: "✅ Simpan Pilihan Bahan"
+
+✅ 3. resources/views/snippets/substitusi_menu_integration.blade.php
+   ├─ Format output: "Menu (bahan substitusi: bahan1, bahan2)"
+   └─ Contoh: "Telur Fuyung Hai (bahan substitusi: Ikan)"
+
+✅ 4. resources/views/snippets/substitusi_implementation_example.blade.php
+   └─ Contoh implementasi lengkap di rekomendasi-detail.blade.php
+
+✅ 5. docs/UPDATE_FORMAT_BAHAN_DASAR.md
+   └─ Dokumentasi lengkap format baru
+
+═══════════════════════════════════════════════════════════════════════════
+
+🔍 DETAIL PERUBAHAN CODE
+═══════════════════════════════════════════════════════════════════════════
+
+1. CONTROLLER - INDEX METHOD
+──────────────────────────────
+
+BARU:
+```php
+// Extract hanya BAHAN DASAR
+$bahanPengganti = $substitusiOptions->map(function ($sub) {
+    return [
+        'id' => $sub->bahanSubstitusi->id,
+        'nama' => $sub->bahanSubstitusi->nama_bahan,  ← BAHAN DASAR
+        'kelompok_protein' => $sub->kelompok_protein,
+    ];
+})->toArray();
+```
+
+DATA DIKIRIM KE VIEW:
+```php
+'substitusi' => [
+    [
+        'bahan_asal_id' => 2,
+        'bahan_asal_nama' => 'Telur',
+        'options' => [
+            ['id' => 3, 'nama' => 'Ayam', ...],
+            ['id' => 11, 'nama' => 'Ikan', ...],
+            ['id' => 4, 'nama' => 'Tahu', ...],
+        ]
+    ]
+]
+```
+
+
+2. CONTROLLER - STORE METHOD
+──────────────────────────────
+
+```php
+// Ambil nama bahan dari ID yang dipilih
+$bahanNames = BahanMakanan::whereIn('id', $request->bahan_pilih)
+    ->pluck('nama_bahan')
+    ->toArray();
+
+$rekomendasiDetail->update([
+    'is_substituted' => true,
+    'substitusi_data' => json_encode($request->bahan_pilih),      // [11, 3]
+    'catatan' => 'Substitusi ke bahan dasar: ' . implode(', ', $bahanNames),
+]);
+```
+
+
+3. VIEW - FORM MENAMPILKAN BAHAN DASAR
+───────────────────────────────────────
+
+```blade
+@foreach($sub['options'] as $option)
+    <label>
+        <input type="checkbox" name="bahan_pilih[]" value="{{ $option['id'] }}">
+        <strong>{{ $option['nama'] }}</strong>  ← BAHAN DASAR SAJA
+        <p>{{ $option['kelompok_protein'] }}</p>
+    </label>
+@endforeach
+```
+
+
+4. OUTPUT FORMAT
+────────────────
+
+```blade
+@if($isSubstituted && $detail && $detail->substitusi_data)
+    @php
+        $bahanIds = json_decode($detail->substitusi_data, true);
+        $bahanNames = \App\Models\BahanMakanan::whereIn('id', $bahanIds)
+            ->pluck('nama_bahan')
+            ->toArray();
+        $bahanText = implode(', ', $bahanNames);
+    @endphp
+    
+    {{ $item['resep'] }} <span>(bahan substitusi: {{ $bahanText }})</span>
+    ↑ MENU ASLI       ↑ BAHAN PENGGANTI
+```
+
+═══════════════════════════════════════════════════════════════════════════
+
+📊 CONTOH DATA LENGKAP
+═══════════════════════════════════════════════════════════════════════════
+
+SCENARIO 1: Single Bahan Substitusi
+────────────────────────────────────
+Menu: Telur Fuyung Hai (bahan: Telur ID:2)
+Pasien Alergi: Telur
+Pilihan: Ikan (ID: 11)
+
+Database:
+├─ is_substituted: true
+├─ substitusi_data: [11]
+└─ catatan: "Substitusi ke bahan dasar: Ikan"
+
+Output:
+└─ Telur Fuyung Hai (bahan substitusi: Ikan)
+
+
+SCENARIO 2: Multiple Bahan Substitusi
+───────────────────────────────────────
+Menu: Telur Fuyung Hai (bahan: Telur ID:2)
+Pasien Alergi: Telur
+Pilihan: Ayam (ID:3), Ikan (ID:11), Tahu (ID:4)
+
+Database:
+├─ is_substituted: true
+├─ substitusi_data: [3, 11, 4]
+└─ catatan: "Substitusi ke bahan dasar: Ayam, Ikan, Tahu"
+
+Output:
+└─ Telur Fuyung Hai (bahan substitusi: Ayam, Ikan, Tahu)
+
+
+SCENARIO 3: Menu dengan Multiple Alergen
+──────────────────────────────────────────
+Menu: Ayam Telur Goreng (bahan: Ayam ID:3, Telur ID:2)
+Pasien Alergi: Ayam, Telur
+Pilihan Ayam: Ikan (ID:11)
+Pilihan Telur: Tahu (ID:4)
+
+Database:
+├─ is_substituted: true
+├─ substitusi_data: [11, 4]
+└─ catatan: "Substitusi ke bahan dasar: Ikan, Tahu"
+
+Output:
+└─ Ayam Telur Goreng (bahan substitusi: Ikan, Tahu)
+
+═══════════════════════════════════════════════════════════════════════════
+
+🚀 IMPLEMENTASI DI REKOMENDASI-DETAIL
+═══════════════════════════════════════════════════════════════════════════
+
+Lokasi: resources/views/rekomendasi-detail.blade.php
+
+Copy snippet dari:
+  → resources/views/snippets/substitusi_implementation_example.blade.php
+
+Paste di dalam loop menu:
+  @foreach (($data['pagi'] ?? []) as $index => $item)
+      [PASTE SNIPPET DI SINI]
+  @endforeach
+
+Hasilnya:
+┌─────────────────────────────────────────────────────────────────┐
+│ MENU PAGI                                                       │
+├─────────────────────┬──────────────┬──────────────┬─────────────┤
+│ Menu                │ Status       │ Catatan      │ Aksi        │
+├─────────────────────┼──────────────┼──────────────┼─────────────┤
+│ ✓ Telur Fuyung Hai  │ ✓ Disubst.   │ Substitusi.. │             │
+│   (bahan: Ikan)     │              │              │             │
+├─────────────────────┼──────────────┼──────────────┼─────────────┤
+│ Ayam Semur          │ ✓ OK         │ -            │             │
+├─────────────────────┼──────────────┼──────────────┼─────────────┤
+│ Tahu Goreng         │ ✓ OK         │ -            │             │
+└─────────────────────┴──────────────┴──────────────┴─────────────┘
+
+═══════════════════════════════════════════════════════════════════════════
+
+📚 DOKUMENTASI
+═══════════════════════════════════════════════════════════════════════════
+
+Docs yang tersedia:
+├─ docs/FITUR_SUBSTITUSI_BAHAN_DASAR.md       (Original docs)
+├─ docs/UPDATE_FORMAT_BAHAN_DASAR.md           (NEW - Format baru)
+├─ docs/CONTOH_DATA_SUBSTITUSI.md              (Contoh data)
+└─ resources/views/snippets/
+   └─ substitusi_implementation_example.blade.php (NEW - Implementation)
+
+═══════════════════════════════════════════════════════════════════════════
+
+✨ KEUNGGULAN SISTEM INI
+═══════════════════════════════════════════════════════════════════════════
+
+✅ BAHAN DASAR, BUKAN MENU
+   - Form menampilkan: Ayam, Ikan, Tahu
+   - Bukan: Ayam Semur, Ikan Masak Sarden, Tahu Opor
+   - Lebih jelas dan konsisten
+
+✅ OUTPUT INFORMATIF
+   - Menunjukkan menu asli: "Telur Fuyung Hai"
+   - Menunjukkan bahan yang diganti: "(bahan substitusi: Ikan)"
+   - User tahu menu apa dengan bahan apa
+
+✅ MULTIPLE SELECTION
+   - Bisa pilih lebih dari 1 bahan pengganti
+   - Contoh: Ayam, Ikan, Tahu
+
+✅ FORMAT TERSTRUKTUR
+   - substitusi_data: JSON array [11, 3, 4]
+   - catatan: Human-readable "Ikan, Ayam, Tahu"
+   - Mudah di-parse di frontend/API
+
+✅ SCALABLE
+   - Easy add bahan baru ke substitusi
+   - Tidak tergantung nama menu
+   - Bisa extend ke nutrition comparison, cost, dll
+
+═══════════════════════════════════════════════════════════════════════════
+
+🎉 STATUS: SISTEM SUBSTITUSI BAHAN DASAR SELESAI
+═══════════════════════════════════════════════════════════════════════════
+
+Siap digunakan dan diintegrasikan ke rekomendasi-detail.blade.php!

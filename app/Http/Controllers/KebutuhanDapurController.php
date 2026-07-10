@@ -19,7 +19,7 @@ class KebutuhanDapurController extends Controller
         // 1. AMBIL PARAMETER FILTER
         // =========================
         $waktuMakanFilter = $request->get('waktu_makan', 'semua');
-        $waktuMakanList = ['pagi', 'siang', 'malam'];
+        $waktuMakanList = ['pagi', 'siang', 'sore'];
         
         // Validasi filter
         if (!in_array($waktuMakanFilter, array_merge($waktuMakanList, ['semua']))) {
@@ -92,21 +92,13 @@ class KebutuhanDapurController extends Controller
             ->get();
 
         // =========================
-        // 4. QUERY 2: PRODUKSI MENU (GROUP BY RESEP + KATEGORI MASAK - EXCLUDE ISSUES & ALERGI)
+        // 4. QUERY 2: PRODUKSI MENU (GROUP BY RESEP + KATEGORI MASAK)
+        //    Catatan: Jangan exclude lagi berdasarkan issue/alergi, karena substitusi sudah menyimpan bahan pengganti.
         // =========================
         $queryMenu = DB::table('rekomendasi_menu_details')
             ->join('resep_makanans', 'rekomendasi_menu_details.resep_makanan_id', '=', 'resep_makanans.id')
-            ->leftJoin('rekomendasi_menu_issues', function ($join) {
-                $join->on('rekomendasi_menu_details.id', '=', 'rekomendasi_menu_issues.rekomendasi_menu_detail_id')
-                     ->where(function ($subquery) {
-                         $subquery->where('rekomendasi_menu_issues.status', 'pending')
-                                  ->orWhere('rekomendasi_menu_issues.jenis_masalah', 'alergi');
-                     });
-            })
             ->whereIn('rekomendasi_menu_details.rekomendasi_menu_id', $rekomendasiTerbaru)
-            ->where('rekomendasi_menu_details.status', '!=', 'alergi') // Exclude menu alergi
-            ->whereIn('rekomendasi_menu_details.kategori_masak', ['normal', 'rendah_gula', 'rendah_garam', 'rendah_lemak'])
-            ->whereNull('rekomendasi_menu_issues.id'); // Exclude yang memiliki pending issue atau alergi
+            ->whereIn('rekomendasi_menu_details.kategori_masak', ['normal', 'rendah_gula', 'rendah_garam', 'rendah_lemak']);
 
         // Filter berdasarkan waktu_makan jika tidak dipilih "semua"
         if ($waktuMakanFilter !== 'semua') {
@@ -119,9 +111,16 @@ class KebutuhanDapurController extends Controller
                 'resep_makanans.nama_resep',
                 'rekomendasi_menu_details.kategori_masak',
                 'rekomendasi_menu_details.waktu_makan',
+                'rekomendasi_menu_details.catatan',
                 DB::raw('COUNT(rekomendasi_menu_details.id) as jumlah_porsi')
             )
-            ->groupBy('resep_makanans.id', 'resep_makanans.nama_resep', 'rekomendasi_menu_details.kategori_masak', 'rekomendasi_menu_details.waktu_makan')
+            ->groupBy(
+                'resep_makanans.id',
+                'resep_makanans.nama_resep',
+                'rekomendasi_menu_details.kategori_masak',
+                'rekomendasi_menu_details.waktu_makan',
+                'rekomendasi_menu_details.catatan'
+            )
             ->orderBy('resep_makanans.nama_resep')
             ->orderBy('rekomendasi_menu_details.kategori_masak')
             ->get();
@@ -163,6 +162,7 @@ class KebutuhanDapurController extends Controller
                 'kategori_masak' => $menu->kategori_masak,
                 'waktu_makan' => $menu->waktu_makan,
                 'jumlah_porsi' => $menu->jumlah_porsi,
+                'keterangan_substitusi' => $menu->catatan ?? null,
             ];
         }
 

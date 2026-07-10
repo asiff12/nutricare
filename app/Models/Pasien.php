@@ -17,6 +17,7 @@ class Pasien extends Model
         'umur',
         'tanggal_lahir',
         'jenis_kelamin',
+        'nama_penyakit',
     ];
 
     protected $casts = [

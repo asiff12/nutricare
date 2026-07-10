@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SubstitusiController;
 
 /*
 |--------------------------------------------------------------------------
@@ -16,4 +17,10 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
+});
+
+// API Routes for Substitusi
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/substitusi/bahan/{bahanId}', [SubstitusiController::class, 'getSubstitusi']);
+    Route::get('/substitusi/menu-bermasalah/{pasienId}', [SubstitusiController::class, 'getMenuBermasalah']);
 });

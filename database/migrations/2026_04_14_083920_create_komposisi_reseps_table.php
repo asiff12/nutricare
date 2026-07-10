@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('resep_makanan_id')->constrained('resep_makanans')->onDelete('cascade');
             $table->foreignId('bahan_makanan_id')->constrained('bahan_makanans')->onDelete('cascade');
             $table->float('jumlah');
-            $table->enum('satuan', ['gram', 'ml', 'porsi']);
+            $table->enum('satuan', ['gram', 'ml', 'porsi', 'lembar', 'butir']);
             $table->timestamps();
         });
     }

@@ -1,13 +1,17 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="flex-1 p-8">
     <div class="mb-8">
         <div class="flex items-center justify-between mb-6">
-            <h1 class="text-3xl font-bold text-gray-800">Data Pasien</h1>
-            <a href="/pasien/create" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition">
-                + Tambah Pasien
-            </a>
+            <h1 class="page-title">Data Pasien</h1>
+            <div class="flex items-center gap-3">
+                <a href="/pasien/import" class="btn-secondary">
+                    Import Excel
+                </a>
+                <a href="/pasien/create" class="btn-primary">
+                    + Tambah Pasien
+                </a>
+            </div>
         </div>
 
         @if (session('success'))
@@ -16,7 +20,7 @@
             </div>
         @endif
 
-        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <div class="card overflow-hidden">
             <table class="w-full">
                 <thead class="bg-gray-100 border-b">
                     <tr>
@@ -25,6 +29,9 @@
                         <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Umur</th>
                         <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Tgl Lahir</th>
                         <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Jenis Kelamin</th>
+                        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Jenis Diet</th>
+                        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Nama Penyakit</th>
+                        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Alergi</th>
                         <th class="px-6 py-3 text-center text-sm font-semibold text-gray-700">Aksi</th>
                     </tr>
                 </thead>
@@ -36,6 +43,29 @@
                             <td class="px-6 py-4 text-sm text-gray-800">{{ $pasien->umur }} tahun</td>
                             <td class="px-6 py-4 text-sm text-gray-800">{{ $pasien->tanggal_lahir->format('d-m-Y') }}</td>
                             <td class="px-6 py-4 text-sm text-gray-800">{{ $pasien->jenis_kelamin }}</td>
+                            <td class="px-6 py-4 text-sm">
+                                @if($pasien->dietPasien->isNotEmpty())
+                                    @foreach($pasien->dietPasien as $diet)
+                                        <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-semibold mr-1 mb-1">
+                                            {{ $diet->jenisDiet->nama_diet ?? '-' }}
+                                        </span>
+                                    @endforeach
+                                @else
+                                    <span class="text-gray-400">-</span>
+                                @endif
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-800">
+                                {{ $pasien->nama_penyakit ?? '-' }}
+                            </td>
+                            <td class="px-6 py-4 text-sm">
+                                @if($pasien->alergi->isNotEmpty())
+                                    @foreach($pasien->alergi as $alergiItem)
+                                        <span class="inline-block px-3 py-1 rounded-full bg-red-100 text-red-800 text-xs font-semibold mr-1 mb-1">
+                                            {{ $alergiItem->bahanMakanan->nama_bahan ?? '-' }}
+                                        </span>
+                                    @endforeach
+                                @endif
+                            </td>
                             <td class="px-6 py-4 text-center">
                                 <a href="/pasien/{{ $pasien->id }}/edit" class="text-blue-600 hover:text-blue-800 font-semibold text-sm mr-3">
                                     Edit
@@ -51,7 +81,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-6 py-8 text-center text-gray-500">
+                            <td colspan="8" class="px-6 py-8 text-center text-gray-500">
                                 Tidak ada data pasien
                             </td>
                         </tr>
@@ -60,5 +90,4 @@
             </table>
         </div>
     </div>
-</div>
 @endsection

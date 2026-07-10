@@ -35,13 +35,29 @@ class GenerateRekomendasiService
             ->toArray();
 
         // =========================
-        // 4. Ambil Menu Hari Ini
+        // 4. Ambil Menu Berdasarkan Tanggal
+        //
+        // Pola penjadwalan menu berdasarkan tanggal dalam sebulan:
+        // - Menu 1  → tanggal  1, 11, 21
+        // - Menu 2  → tanggal  2, 12, 22
+        // - Menu 3  → tanggal  3, 13, 23
+        // - Menu 4  → tanggal  4, 14, 24
+        // - Menu 5  → tanggal  5, 15, 25
+        // - Menu 6  → tanggal  6, 16, 26
+        // - Menu 7  → tanggal  7, 17, 27
+        // - Menu 8  → tanggal  8, 18, 28
+        // - Menu 9  → tanggal  9, 19, 29
+        // - Menu 10 → tanggal 10, 20, 30
+        // - Menu 11 → tanggal 31
         // =========================
+        $hariIni   = (int) now()->format('d'); // tanggal (1-31)
+        $nomorMenu = ($hariIni === 31) ? 11 : (($hariIni - 1) % 10) + 1;
+
         $menus = MenuHarian::with(
             'menuHarianDetail.resepMakanan.komposisiResep',
             'menuHarianDetail.resepMakanan.nutrisiResep'
         )
-        ->whereDate('tanggal', now()->toDateString())
+        ->where('nomor_menu', $nomorMenu)
         ->get();
 
         if ($menus->isEmpty()) {
@@ -70,9 +86,9 @@ class GenerateRekomendasiService
         // 6. Grouping
         // =========================
         $hasilByWaktu = [
-            'pagi' => [],
+            'pagi'  => [],
             'siang' => [],
-            'malam' => []
+            'sore'  => [],
         ];
 
         // =========================

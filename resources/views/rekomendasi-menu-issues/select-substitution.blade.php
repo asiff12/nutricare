@@ -6,7 +6,7 @@
     <a href="/rekomendasi-menu-issues" class="text-blue-500 hover:text-blue-700">← Kembali ke Daftar Masalah</a>
 </div>
 
-<h1 class="text-3xl font-bold mb-2">🔄 Tentukan Substitusi Menu</h1>
+<h1 class="text-3xl font-bold mb-2">🔄 Tentukan Substitusi Bahan Dasar</h1>
 
 <!-- Info Pasien -->
 <div class="bg-blue-50 p-4 rounded-lg border border-blue-200 mb-6">
@@ -53,26 +53,35 @@
 
 <!-- Form Substitusi -->
 <div class="bg-white p-6 rounded-lg shadow border border-gray-200">
-    <h2 class="text-2xl font-bold mb-6">✅ Pilih Menu Pengganti</h2>
+    <h2 class="text-2xl font-bold mb-6">✅ Pilih Bahan Dasar Pengganti</h2>
     
-    @if($resepAlternatif->isEmpty())
+    @if(empty($bahanPengganti))
         <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
-            <p class="text-yellow-800 font-semibold">Tidak ada menu alternatif dengan jenis {{ $resepAsli->jenis }} yang tersedia</p>
+            <p class="text-yellow-800 font-semibold">Tidak ada opsi bahan pengganti yang tersedia untuk {{ $bahanAlergi->nama_bahan ?? 'bahan ini' }}</p>
         </div>
     @else
         <form action="/rekomendasi-menu-issues/{{ $issue->id }}/store-substitution" method="POST">
             @csrf
 
-            <!-- Pilih Resep Alternatif -->
+            <!-- Info Bahan Alergi -->
+            @if($bahanAlergi)
+                <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+                    <p class="text-red-900"><strong>🚫 Bahan yang menyebabkan masalah:</strong> {{ $bahanAlergi->nama_bahan }}</p>
+                </div>
+            @endif
+
+            <!-- Pilih Bahan Pengganti -->
             <div class="mb-6">
-                <label class="block text-sm font-bold mb-2">Menu Pengganti</label>
+                <label class="block text-sm font-bold mb-2">Pilih Bahan Pengganti (Pilih 1 Opsi)</label>
                 <div class="space-y-3 max-h-96 overflow-y-auto">
-                    @foreach($resepAlternatif as $resep)
+                    @foreach($bahanPengganti as $bahan)
                         <label class="flex items-start p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-blue-50">
-                            <input type="radio" name="resep_makanan_id" value="{{ $resep->id }}" class="mt-1" required>
+                            <input type="radio" name="bahan_makanan_id" value="{{ $bahan['id'] }}" class="mt-1" required>
                             <div class="ml-3">
-                                <p class="font-semibold">{{ $resep->nama_resep }}</p>
-                                <p class="text-sm text-gray-600">{{ $resep->kategori_makanan ?? 'N/A' }}</p>
+                                <p class="font-semibold">{{ $bahan['nama'] }}</p>
+                                @if($bahan['kelompok_protein'])
+                                    <p class="text-sm text-gray-600">{{ $bahan['kelompok_protein'] }}</p>
+                                @endif
                             </div>
                         </label>
                     @endforeach

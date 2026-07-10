@@ -9,23 +9,91 @@ class BahanMakananSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::table('bahan_makanans')->insert([
-            ['id' => 1, 'nama_bahan' => 'Beras'],
-            ['id' => 2, 'nama_bahan' => 'Telur'],
-            ['id' => 3, 'nama_bahan' => 'Ayam'],
-            ['id' => 4, 'nama_bahan' => 'Tahu'],
-            ['id' => 5, 'nama_bahan' => 'Tempe'],
-            ['id' => 6, 'nama_bahan' => 'Sawi Putih'],
-            ['id' => 7, 'nama_bahan' => 'Jeruk'],
-            ['id' => 8, 'nama_bahan' => 'Kacang Merah'],
-            ['id' => 9, 'nama_bahan' => 'Kangkung'],
-            ['id' => 10, 'nama_bahan' => 'Lengkeng'],
-            ['id' => 11, 'nama_bahan' => 'Ikan'],
-            ['id' => 12, 'nama_bahan' => 'Jagung'],
-            ['id' => 13, 'nama_bahan' => 'Kacang Panjang'],
-            ['id' => 14, 'nama_bahan' => 'Rambutan'],
-            ['id' => 15, 'nama_bahan' => 'Minyak Goreng'],
-            ['id' => 16, 'nama_bahan' => 'Garam'],
-        ]);
+        // Kosongkan dulu (sesuai permintaan), lalu isi ulang.
+        // Foreign key dimatikan supaya TRUNCATE/DELETE tidak gagal.
+        DB::statement('SET FOREIGN_KEY_CHECKS=0');
+        DB::table('bahan_makanans')->truncate();
+        DB::statement('SET FOREIGN_KEY_CHECKS=1');
+
+        // [nama_bahan, kategori, jenis]
+        // jenis: lauk = bahan utama lauk pauk, sayur = sayuran,
+        //        bumbu = bahan bumbu/penyedap, karbohidrat = sumber karbo, lainnya = lain-lain
+        $bahanData = [
+            ['Beras',               'Karbo',           'karbohidrat'],
+            ['Telur',               'Protein Hewani',  'lauk'],
+            ['Santan',              'Lainnya',         'bumbu'],
+            ['Minyak goreng',       'Lainnya',         'bumbu'],
+            ['Tempe',               'Protein Nabati',  'lauk'],
+            ['Kacang panjang',      'Sayuran',         'sayur'],
+            ['Wortel',              'Sayuran',         'sayur'],
+            ['Daging sapi',         'Protein Hewani',  'lauk'],
+            ['Kelapa parut',        'Lainnya',         'bumbu'],
+            ['Tahu',                'Protein Nabati',  'lauk'],
+            ['Bayam',               'Sayuran',         'sayur'],
+            ['Labu siam',           'Sayuran',         'sayur'],
+            ['Jagung',              'Sayuran',         'sayur'],
+            ['Ayam',                'Protein Hewani',  'lauk'],
+            ['Kemangi',             'Sayuran',         'sayur'],
+            ['Pakcoy',              'Sayuran',         'sayur'],
+            ['Jamur tiram',         'Sayuran',         'sayur'],
+            ['Bakso',               'Protein Hewani',  'lauk'],
+            ['Sawi putih',          'Sayuran',         'sayur'],
+            ['Buncis',              'Sayuran',         'sayur'],
+            ['Kol',                 'Sayuran',         'sayur'],
+            ['Air kaldu',           'Lainnya',         'bumbu'],
+            ['Kluwek',              'Lainnya',         'bumbu'],
+            ['Tauge',               'Sayuran',         'sayur'],
+            ['Tauge pendek',        'Sayuran',         'sayur'],
+            ['Timun',               'Sayuran',         'sayur'],
+            ['Cuka',                'Lainnya',         'bumbu'],
+            ['Kerupuk',             'Lainnya',         'lainnya'],
+            ['Daun pisang',         'Lainnya',         'lainnya'],
+            ['Telur puyuh',         'Protein Hewani',  'lauk'],
+            ['Asam jawa',           'Lainnya',         'bumbu'],
+            ['Ayam giling',         'Protein Hewani',  'lauk'],
+            ['Telur puyuh',         'Protein Hewani',  'lauk'],
+            ['Daging sapi giling',  'Protein Hewani',  'lauk'],
+            ['Tepung terigu',       'Karbo',           'bumbu'],
+            ['Tepung tapioka',      'Karbo',           'bumbu'],
+            ['Kacang tanah',        'Protein Nabati',  'bumbu'],
+            ['Gula merah',          'Lainnya',         'bumbu'],
+            ['Kunyit',              'Lainnya',         'bumbu'],
+            ['Kecap manis',         'Lainnya',         'bumbu'],
+            ['Paprika/Manisa',      'Sayuran',         'sayur'],
+            ['Oyong',               'Sayuran',         'sayur'],
+            ['Sayuran campur',      'Sayuran',         'sayur'],
+            ['Kangkung',            'Sayuran',         'sayur'],
+            ['Krai',                'Sayuran',         'sayur'],
+            ['Kubis',               'Sayuran',         'sayur'],
+            ['Kembang kol',         'Sayuran',         'sayur'],
+            ['Makaroni',            'Karbo',           'karbohidrat'],
+            ['Kacang tanah',        'Protein Nabati',  'bumbu'],
+            ['Daging sapi giling',  'Protein Hewani',  'lauk'],
+            ['Asam Manis',          'Lainnya',         'bumbu'],
+            ['Kedelai',             'Protein Nabati',  'bahan_dasar'],
+        ];
+
+        $insert = [];
+        $now = now();
+        foreach ($bahanData as $item) {
+            $insert[] = [
+                'nama_bahan' => $item[0],
+                'kategori'   => $item[1],
+                'jenis'      => $item[2],
+                'created_at' => $now,
+                'updated_at' => $now,
+            ];
+        }
+
+        DB::table('bahan_makanans')->insert($insert);
+
+        // Update bahan induk (Tahu dan Tempe berasal dari Kedelai)
+        $kedelai = DB::table('bahan_makanans')->where('nama_bahan', 'Kedelai')->first();
+        if ($kedelai) {
+            DB::table('bahan_makanans')
+                ->whereIn('nama_bahan', ['Tahu', 'Tempe'])
+                ->update(['bahan_induk_id' => $kedelai->id]);
+        }
     }
 }
+

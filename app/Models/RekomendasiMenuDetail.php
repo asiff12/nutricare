@@ -20,6 +20,7 @@ class RekomendasiMenuDetail extends Model
         'status',
         'catatan',
         'skor',
+        'substitusi_data',
     ];
 
     /**
@@ -59,6 +60,6 @@ class RekomendasiMenuDetail extends Model
      */
     public function hasPendingIssues()
     {
-        return $this->issues()->where('status', 'pending')->exists();
+        return $this->issues()->whereIn('status', ['pending', 'perlu_penanganan'])->exists();
     }
 }

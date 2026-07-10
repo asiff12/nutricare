@@ -1,11 +1,10 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="flex-1 p-8">
     <div class="mb-8">
         <div class="flex items-center justify-between mb-6">
-            <h1 class="text-3xl font-bold text-gray-800">Data Resep</h1>
-            <a href="/resep/create" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition">
+            <h1 class="page-title">Data Resep</h1>
+            <a href="/resep/create" class="btn-primary">
                 + Tambah Resep
             </a>
         </div>
@@ -16,7 +15,7 @@
             </div>
         @endif
 
-        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <div class="card overflow-hidden">
             <table class="w-full">
                 <thead class="bg-gray-100 border-b">
                     <tr>
@@ -66,5 +65,4 @@
             </table>
         </div>
     </div>
-</div>
 @endsection

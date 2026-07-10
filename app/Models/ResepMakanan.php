@@ -20,6 +20,14 @@ class ResepMakanan extends Model
     ];
 
     /**
+     * Get the jadwals for the resep makanan.
+     */
+    public function resepJadwals(): HasMany
+    {
+        return $this->hasMany(ResepJadwal::class);
+    }
+
+    /**
      * Get the komposisi resep for the resep makanan.
      */
     public function komposisiResep(): HasMany

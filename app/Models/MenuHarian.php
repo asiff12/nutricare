@@ -13,6 +13,7 @@ class MenuHarian extends Model
     protected $fillable = [
         'tanggal',
         'waktu_makan',
+        'nomor_menu',
     ];
 
     /**

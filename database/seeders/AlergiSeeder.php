@@ -24,7 +24,7 @@ class AlergiSeeder extends Seeder
             ],
             [
                 'pasien_id' => 4,
-                'bahan_makanan_id' => 8, // Kacang merah (legume allergy case)
+                'bahan_makanan_id' => 17, // Kacang merah (legume allergy case)
             ],
         ]);
     }

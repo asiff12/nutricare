@@ -38,14 +38,18 @@
                         <label for="kategori_makanan" class="block text-sm font-semibold text-gray-700 mb-2">
                             Kategori <span class="text-red-600">*</span>
                         </label>
-                        <input 
-                            type="text" 
-                            name="kategori_makanan" 
+                        <select
+                            name="kategori_makanan"
                             id="kategori_makanan"
-                            value="{{ old('kategori_makanan') }}"
-                            placeholder="Kategori Makanan"
                             class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600"
                         >
+                            <option value="">-- Pilih Kategori --</option>
+                            <option value="karbohidrat" {{ old('kategori_makanan') == 'karbohidrat' ? 'selected' : '' }}>Karbohidrat</option>
+                            <option value="lauk hewani"  {{ old('kategori_makanan') == 'lauk hewani'  ? 'selected' : '' }}>Lauk Hewani</option>
+                            <option value="lauk nabati"  {{ old('kategori_makanan') == 'lauk nabati'  ? 'selected' : '' }}>Lauk Nabati</option>
+                            <option value="sayur"        {{ old('kategori_makanan') == 'sayur'        ? 'selected' : '' }}>Sayuran</option>
+                            <option value="snack"        {{ old('kategori_makanan') == 'snack'        ? 'selected' : '' }}>Snack / Pelengkap</option>
+                        </select>
                     </div>
                 </div>
 
@@ -84,6 +88,50 @@
                             <option value="nonaktif" {{ old('status_aktif') == 'nonaktif' ? 'selected' : '' }}>Nonaktif</option>
                         </select>
                     </div>
+                </div>
+
+                {{-- Jadwal Penggunaan Resep --}}
+                <div class="mb-8">
+                    <h2 class="text-lg font-bold text-gray-800 mb-4">Jadwal Penggunaan Menu</h2>
+                    <div id="jadwal-container">
+                        <div class="jadwal-row grid grid-cols-3 gap-6 mb-4 items-end">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Nomor Menu Siklus <span class="text-red-600">*</span>
+                                </label>
+                                <select name="nomor_menu[]" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600" required>
+                                    <option value="">-- Pilih Nomor Menu --</option>
+                                    @for ($i = 1; $i <= 11; $i++)
+                                        @php
+                                            $tgl = $i <= 10 ? "Tgl {$i}, ".($i+10).", ".($i+20) : "Tgl 31";
+                                        @endphp
+                                        <option value="{{ $i }}">Menu {{ $i }} &mdash; {{ $tgl }}</option>
+                                    @endfor
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Waktu Makan <span class="text-red-600">*</span>
+                                </label>
+                                <select name="waktu_makan[]" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600" required>
+                                    <option value="">-- Waktu Makan --</option>
+                                    <option value="pagi">Pagi</option>
+                                    <option value="siang">Siang</option>
+                                    <option value="sore">Sore</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <button type="button" class="remove-jadwal w-full px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold transition">
+                                    Hapus
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" id="add-jadwal" class="mt-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg font-semibold transition">
+                        + Tambah Jadwal Menu
+                    </button>
                 </div>
 
                 <div class="mb-8">
@@ -138,15 +186,24 @@
 </div>
 
 <script>
+    // Logic untuk form komposisi bahan
     document.getElementById('add-komposisi').addEventListener('click', function() {
         const container = document.getElementById('komposisi-container');
         const newRow = document.querySelector('.komposisi-row').cloneNode(true);
-        
-        // Clear input values
         newRow.querySelectorAll('input, select').forEach(el => {
             if (el.type !== 'button') el.value = '';
         });
-        
+        container.appendChild(newRow);
+        attachRemoveListeners();
+    });
+
+    // Logic untuk form jadwal menu
+    document.getElementById('add-jadwal').addEventListener('click', function() {
+        const container = document.getElementById('jadwal-container');
+        const newRow = document.querySelector('.jadwal-row').cloneNode(true);
+        newRow.querySelectorAll('select').forEach(el => {
+            el.value = '';
+        });
         container.appendChild(newRow);
         attachRemoveListeners();
     });
@@ -155,6 +212,17 @@
         document.querySelectorAll('.remove-komposisi').forEach(btn => {
             btn.addEventListener('click', function() {
                 this.closest('.komposisi-row').remove();
+            });
+        });
+
+        document.querySelectorAll('.remove-jadwal').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Jangan biarkan form jadwal kosong sama sekali
+                if (document.querySelectorAll('.jadwal-row').length > 1) {
+                    this.closest('.jadwal-row').remove();
+                } else {
+                    alert('Minimal harus ada 1 jadwal penggunaan menu.');
+                }
             });
         });
     }

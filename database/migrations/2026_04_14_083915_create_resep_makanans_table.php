@@ -15,7 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('nama_resep');
             $table->string('kategori_makanan');
-            $table->enum('cara_memasak', ['boiling', 'steaming', 'stewing', 'braising', 'grilling', 'sauteing', 'frying']);
+            // disesuaikan dengan ResepMakananSeeder (bahasa Indonesia)
+            $table->enum('cara_memasak', ['rebus', 'kukus', 'disemur', 'ungkep', 'panggang', 'ditumis', 'digoreng', 'goreng', 'bakar', 'mentah']);
             $table->enum('status_aktif', ['aktif', 'nonaktif']);
             $table->timestamps();
         });

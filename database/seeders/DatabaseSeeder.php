@@ -13,15 +13,15 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            PasienSeeder::class,
+            UserSeeder::class,
             JenisDietSeeder::class,
-            DietPasienSeeder::class,
             AturanDietSeeder::class,
             BahanMakananSeeder::class,
+            NutrisiBahanSeeder::class,
             ResepMakananSeeder::class,
-            AlergiSeeder::class,
             KomposisiResepSeeder::class,
-            KebutuhanGiziSeeder::class,
+            BahanSubstitusiSeeder::class,
+            BahanSubstitusiNormalizeSeeder::class,
             NutrisiResepSeeder::class,
             MenuHarianSeeder::class,
             MenuHarianDetailSeeder::class,

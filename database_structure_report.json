@@ -1,0 +1,867 @@
+{
+  "database": "rs4",
+  "connection": "mysql://127.0.0.1:3306",
+  "total_tables": 20,
+  "total_migration_files": 35,
+  
+  "substitution_analysis": {
+    "dedicated_substitution_table": false,
+    "note": "No dedicated 'bahan_substitusi' or 'substitusi' table found",
+    "substitution_tracking_implementation": "Embedded in rekomendasi_menu_details table",
+    "related_tables": [
+      "rekomendasi_menu_details",
+      "rekomendasi_menu_issues"
+    ],
+    "substitution_fields": {
+      "rekomendasi_menu_details": [
+        "resep_original_id (tracks original recipe if substituted)",
+        "is_substituted (flag indicating if menu was substituted)"
+      ],
+      "rekomendasi_menu_issues": [
+        "aksi enum: 'manual_substitusi' (action field for substitution)"
+      ]
+    }
+  },
+
+  "all_tables": [
+    "alergis",
+    "aturan_diets",
+    "bahan_makanans",
+    "diet_pasiens",
+    "failed_jobs",
+    "jenis_diets",
+    "kebutuhan_gizi_pasiens",
+    "komposisi_reseps",
+    "menu_harian_details",
+    "menu_harians",
+    "nutrisi_reseps",
+    "password_reset_tokens",
+    "personal_access_tokens",
+    "rekomendasi_menu_details",
+    "rekomendasi_menu_issues",
+    "rekomendasi_menus",
+    "resep_makanans",
+    "users"
+  ],
+
+  "tables_structure": {
+    "users": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "name",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "username",
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        {
+          "name": "password",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "remember_token",
+          "type": "varchar(100)",
+          "nullable": true
+        },
+        {
+          "name": "role",
+          "type": "enum('admin', 'user', 'dapur')",
+          "default": "user",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ]
+    },
+
+    "bahan_makanans": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "nama_bahan",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ]
+    },
+
+    "komposisi_reseps": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "resep_makanan_id",
+          "type": "bigint unsigned",
+          "foreign_key": "resep_makanans.id",
+          "on_delete": "cascade"
+        },
+        {
+          "name": "bahan_makanan_id",
+          "type": "bigint unsigned",
+          "foreign_key": "bahan_makanans.id",
+          "on_delete": "cascade"
+        },
+        {
+          "name": "jumlah",
+          "type": "float",
+          "nullable": false
+        },
+        {
+          "name": "satuan",
+          "type": "enum('gram', 'ml', 'porsi')",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ]
+    },
+
+    "resep_makanans": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "nama_resep",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "jenis",
+          "type": "enum('lauk', 'karbo', 'sayur', 'buah')",
+          "default": "lauk",
+          "nullable": false,
+          "comment": "Food type/category"
+        },
+        {
+          "name": "kategori_makanan",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "cara_memasak",
+          "type": "enum('boiling', 'steaming', 'stewing', 'braising', 'grilling', 'sauteing', 'frying')",
+          "nullable": false
+        },
+        {
+          "name": "status_aktif",
+          "type": "enum('aktif', 'nonaktif')",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ]
+    },
+
+    "nutrisi_reseps": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "resep_makanan_id",
+          "type": "bigint unsigned",
+          "foreign_key": "resep_makanans.id",
+          "on_delete": "cascade"
+        },
+        {
+          "name": "kalori",
+          "type": "float",
+          "nullable": false
+        },
+        {
+          "name": "protein",
+          "type": "float",
+          "nullable": false
+        },
+        {
+          "name": "lemak",
+          "type": "float",
+          "nullable": false
+        },
+        {
+          "name": "karbohidrat",
+          "type": "float",
+          "nullable": false
+        },
+        {
+          "name": "gula",
+          "type": "decimal(8,2)",
+          "default": 0,
+          "comment": "Sugar in grams"
+        },
+        {
+          "name": "natrium",
+          "type": "decimal(8,2)",
+          "default": 0,
+          "comment": "Sodium in mg"
+        },
+        {
+          "name": "serat",
+          "type": "decimal(8,2)",
+          "default": 0,
+          "comment": "Fiber in grams"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ]
+    },
+
+    "pasiens": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "no_rm",
+          "type": "varchar(255)",
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "nama",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "umur",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "tanggal_lahir",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "jenis_kelamin",
+          "type": "enum('Laki-laki', 'Perempuan')",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ]
+    },
+
+    "jenis_diets": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "nama_diet",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ]
+    },
+
+    "aturan_diets": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "diet_id",
+          "type": "bigint unsigned",
+          "foreign_key": "jenis_diets.id",
+          "on_delete": "cascade"
+        },
+        {
+          "name": "nutrisi",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "tipe",
+          "type": "enum('min', 'max')",
+          "nullable": false
+        },
+        {
+          "name": "nilai",
+          "type": "float",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ]
+    },
+
+    "diet_pasiens": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "pasien_id",
+          "type": "bigint unsigned",
+          "foreign_key": "pasiens.id",
+          "on_delete": "cascade"
+        },
+        {
+          "name": "jenis_diet_id",
+          "type": "bigint unsigned",
+          "foreign_key": "jenis_diets.id",
+          "on_delete": "cascade"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ]
+    },
+
+    "alergis": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "pasien_id",
+          "type": "bigint unsigned",
+          "foreign_key": "pasiens.id",
+          "on_delete": "cascade"
+        },
+        {
+          "name": "bahan_makanan_id",
+          "type": "bigint unsigned",
+          "foreign_key": "bahan_makanans.id",
+          "on_delete": "cascade",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ]
+    },
+
+    "kebutuhan_gizi_pasiens": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "pasien_id",
+          "type": "bigint unsigned",
+          "foreign_key": "pasiens.id",
+          "on_delete": "cascade"
+        },
+        {
+          "name": "kalori",
+          "type": "float",
+          "nullable": false
+        },
+        {
+          "name": "protein",
+          "type": "float",
+          "nullable": false
+        },
+        {
+          "name": "lemak",
+          "type": "float",
+          "nullable": false
+        },
+        {
+          "name": "karbohidrat",
+          "type": "float",
+          "nullable": false
+        },
+        {
+          "name": "gula",
+          "type": "decimal(8,2)",
+          "default": 0,
+          "comment": "Sugar in grams"
+        },
+        {
+          "name": "natrium",
+          "type": "decimal(8,2)",
+          "default": 0,
+          "comment": "Sodium in mg"
+        },
+        {
+          "name": "serat",
+          "type": "decimal(8,2)",
+          "default": 0,
+          "comment": "Fiber in grams"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ]
+    },
+
+    "menu_harians": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "tanggal",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ]
+    },
+
+    "menu_harian_details": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "menu_harian_id",
+          "type": "bigint unsigned",
+          "foreign_key": "menu_harians.id",
+          "on_delete": "cascade"
+        },
+        {
+          "name": "resep_makanan_id",
+          "type": "bigint unsigned",
+          "foreign_key": "resep_makanans.id",
+          "on_delete": "cascade"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ]
+    },
+
+    "rekomendasi_menus": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "pasien_id",
+          "type": "bigint unsigned",
+          "foreign_key": "pasiens.id",
+          "on_delete": "cascade"
+        },
+        {
+          "name": "menu_harian_id",
+          "type": "bigint unsigned",
+          "foreign_key": "menu_harians.id",
+          "on_delete": "cascade",
+          "nullable": true
+        },
+        {
+          "name": "skor",
+          "type": "float",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "catatan",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "tanggal_generate",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ]
+    },
+
+    "rekomendasi_menu_details": {
+      "description": "IMPORTANT: This table contains substitution tracking fields",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "rekomendasi_menu_id",
+          "type": "bigint unsigned",
+          "foreign_key": "rekomendasi_menus.id",
+          "on_delete": "cascade"
+        },
+        {
+          "name": "resep_makanan_id",
+          "type": "bigint unsigned",
+          "foreign_key": "resep_makanans.id",
+          "on_delete": "cascade"
+        },
+        {
+          "name": "urutan_resep",
+          "type": "integer",
+          "default": 0,
+          "comment": "Order of recipe"
+        },
+        {
+          "name": "waktu_makan",
+          "type": "enum('pagi', 'siang', 'malam')",
+          "nullable": false
+        },
+        {
+          "name": "kategori_masak",
+          "type": "enum('normal', 'rendah_gula', 'rendah_garam', 'rendah_lemak', 'exclude')",
+          "default": "normal",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "enum('direkomendasikan', 'tidak_sesuai_diet', 'terindikasi_alergi')",
+          "nullable": false
+        },
+        {
+          "name": "resep_original_id",
+          "type": "bigint unsigned",
+          "foreign_key": "resep_makanans.id",
+          "on_delete": "set null",
+          "nullable": true,
+          "comment": "SUBSTITUTION: Tracks original recipe if substituted"
+        },
+        {
+          "name": "is_substituted",
+          "type": "boolean",
+          "default": false,
+          "comment": "SUBSTITUTION: Flag indicating if menu was substituted"
+        },
+        {
+          "name": "catatan",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "skor",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "rekomendasi_menu_id + waktu_makan"
+        }
+      ]
+    },
+
+    "rekomendasi_menu_issues": {
+      "description": "Tracks issues with recommendations that may require substitution",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint unsigned",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "rekomendasi_menu_detail_id",
+          "type": "bigint unsigned",
+          "foreign_key": "rekomendasi_menu_details.id",
+          "on_delete": "cascade"
+        },
+        {
+          "name": "pasien_id",
+          "type": "bigint unsigned",
+          "foreign_key": "pasiens.id",
+          "on_delete": "cascade"
+        },
+        {
+          "name": "jenis_masalah",
+          "type": "enum('alergi', 'tidak_sesuai_diet', 'lainnya')",
+          "default": "lainnya",
+          "nullable": false
+        },
+        {
+          "name": "deskripsi",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "aksi",
+          "type": "enum('manual_substitusi')",
+          "default": "manual_substitusi",
+          "nullable": false,
+          "comment": "SUBSTITUTION: Action to be taken (currently only manual_substitusi)"
+        },
+        {
+          "name": "status",
+          "type": "enum('pending', 'resolved')",
+          "default": "pending",
+          "nullable": false
+        },
+        {
+          "name": "catatan_ahli_gizi",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ]
+    }
+  },
+
+  "migration_files_summary": {
+    "total_count": 35,
+    "core_tables": [
+      "2014_10_12_000000_create_users_table.php",
+      "2026_04_14_083913_create_pasiens_table.php",
+      "2026_04_14_083914_create_bahan_makanans_table.php",
+      "2026_04_14_083914_create_jenis_diets_table.php",
+      "2026_04_14_083915_create_menu_harians_table.php",
+      "2026_04_14_083915_create_resep_makanans_table.php",
+      "2026_04_14_083916_create_diet_pasiens_table.php",
+      "2026_04_14_083917_create_alergis_table.php",
+      "2026_04_14_083918_create_aturan_diets_table.php",
+      "2026_04_14_083919_create_menu_harian_details_table.php",
+      "2026_04_14_083920_create_komposisi_reseps_table.php",
+      "2026_04_14_083921_create_rekomendasi_menus_table.php",
+      "2026_04_14_083922_create_kebutuhan_gizi_pasiens_table.php",
+      "2026_04_14_083923_create_nutrisi_reseps_table.php"
+    ],
+    "substitution_related": [
+      "2026_04_16_000002_add_substitution_tracking_to_rekomendasi_menu_details.php - Adds resep_original_id and is_substituted fields",
+      "2026_04_16_000008_create_rekomendasi_menu_issues_table.php - Tracks issues and manual_substitusi actions"
+    ],
+    "enhancement_migrations": [
+      "2026_04_15_000000_create_rekomendasi_menu_details_table.php",
+      "2026_04_16_000000_add_kategori_masak_to_rekomendasi_menu_details_table.php",
+      "2026_04_16_000001_update_kategori_masak_enum_add_exclude.php",
+      "2026_04_16_000003_add_extra_nutrients_to_nutrisi_reseps_table.php",
+      "2026_04_16_000004_update_aturan_diets_with_new_nutrients.php",
+      "2026_04_16_000005_add_extra_nutrients_to_kebutuhan_gizi_pasiens_table.php",
+      "2026_04_16_000006_add_jenis_to_resep_makanans_table.php",
+      "2026_04_16_000007_update_kategori_masak_enum_add_garam_lemak.php",
+      "2026_04_16_000009_update_status_enum_rekomendasi_menu_details.php",
+      "2026_04_16_000010_add_urutan_resep_to_rekomendasi_menu_details.php"
+    ],
+    "user_management": [
+      "2024_01_01_000000_add_role_to_users_table.php - Adds role enum (admin, user)",
+      "2024_01_02_000000_add_username_to_users_table.php - Adds username field",
+      "2024_01_03_000000_add_unique_constraint_to_username.php",
+      "2026_05_18_065026_update_role_enum_in_users_table.php - Adds 'dapur' role"
+    ],
+    "framework": [
+      "2019_12_14_000001_create_personal_access_tokens_table.php",
+      "2019_08_19_000000_create_failed_jobs_table.php",
+      "2014_10_12_100000_create_password_reset_tokens_table.php"
+    ]
+  },
+
+  "key_findings": {
+    "substitution_implementation": {
+      "type": "Embedded (not using separate table)",
+      "primary_mechanism": "rekomendasi_menu_details table",
+      "fields": {
+        "resep_original_id": "Stores ID of original recipe before substitution",
+        "is_substituted": "Boolean flag to mark if substitution occurred"
+      },
+      "related_issues_tracking": "rekomendasi_menu_issues table tracks problems that may lead to substitution"
+    },
+    "ingredient_composition": {
+      "table": "komposisi_reseps",
+      "relationships": "Links resep_makanans (recipes) with bahan_makanans (ingredients)",
+      "note": "No direct ingredient substitution mapping table - substitutions are handled at menu/recipe level"
+    },
+    "nutrition_tracking": {
+      "recipe_level": "nutrisi_reseps (recipe nutrition values)",
+      "patient_level": "kebutuhan_gizi_pasiens (patient nutritional requirements)",
+      "nutrients_tracked": [
+        "kalori (calories)",
+        "protein",
+        "lemak (fat)",
+        "karbohidrat (carbohydrates)",
+        "gula (sugar) - added in migration 2026_04_16_000003",
+        "natrium (sodium) - added in migration 2026_04_16_000003",
+        "serat (fiber) - added in migration 2026_04_16_000003"
+      ]
+    },
+    "recommendation_workflow": {
+      "flow": "pasiens → rekomendasi_menus → rekomendasi_menu_details (with substitution tracking)",
+      "status_tracking": "enum: 'direkomendasikan', 'tidak_sesuai_diet', 'terindikasi_alergi'",
+      "issue_handling": "Issues tracked in rekomendasi_menu_issues with actions like 'manual_substitusi'"
+    }
+  }
+}

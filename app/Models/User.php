@@ -19,9 +19,19 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
-        'email',
+        'username',
         'password',
+        'role',
+        'is_protected',
     ];
+
+    /**
+     * Cek apakah user ini dilindungi (dibuat oleh seeder/superAdmin)
+     */
+    public function isProtected(): bool
+    {
+        return (bool) $this->is_protected;
+    }
 
     /**
      * The attributes that should be hidden for serialization.
@@ -41,5 +51,6 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
+        'is_protected' => 'boolean',
     ];
 }

@@ -16,6 +16,7 @@ class RekomendasiMenu extends Model
         'menu_harian_id',
         'skor',
         'status',
+        'tanggal_generate',
         'catatan',
     ];
 

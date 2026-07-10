@@ -24,7 +24,16 @@ class RekomendasiController extends Controller
 
     public function index()
     {
-        $pasiens = \App\Models\Pasien::with('rekomendasiMenu')->get();
+        $pasiens = \App\Models\Pasien::with([
+            'rekomendasiMenu' => function($q) {
+                $q->latest()->with([
+                    'rekomendasiMenuDetails.resepMakanan',
+                    'rekomendasiMenuDetails.resepOriginal',
+                ]);
+            },
+            'dietPasien.jenisDiet',
+            'alergi',
+        ])->get();
 
         return view('rekomendasi.index', compact('pasiens'));
     }
@@ -200,6 +209,10 @@ class RekomendasiController extends Controller
             return 'normal';
         }
 
+        $komposisiNames = $resepMakanan->komposisiResep->map(function($k) {
+            return strtolower($k->bahanMakanan->nama_bahan);
+        });
+
         // Prioritas mapping: gula > natrium > lemak
         $priorityOrder = ['gula', 'natrium', 'lemak'];
 
@@ -207,26 +220,23 @@ class RekomendasiController extends Controller
             $aturan = $aturanDietMax->firstWhere('nutrisi', $nutrisiPriority);
 
             if ($aturan) {
-                // Map nutrisi ke kategori_masak
+                // HANYA berikan label modifikasi jika bahan masakannya BENAR-BENAR mengandung zat tersebut.
                 if ($nutrisiPriority === 'gula') {
-                    return 'rendah_gula';
+                    $hasGula = $komposisiNames->contains(function($name) { 
+                        return str_contains($name, 'gula') || str_contains($name, 'kecap') || str_contains($name, 'madu') || str_contains($name, 'sirup'); 
+                    });
+                    if ($hasGula) return 'rendah_gula';
                 } elseif ($nutrisiPriority === 'natrium') {
-                    return 'rendah_garam';
+                    $hasGaram = $komposisiNames->contains(function($name) { 
+                        return str_contains($name, 'garam') || str_contains($name, 'penyedap') || str_contains($name, 'kecap') || str_contains($name, 'saus') || str_contains($name, 'kaldu') || str_contains($name, 'micin'); 
+                    });
+                    if ($hasGaram) return 'rendah_garam';
                 } elseif ($nutrisiPriority === 'lemak') {
-                    return 'rendah_lemak';
+                    $hasLemak = $komposisiNames->contains(function($name) { 
+                        return str_contains($name, 'minyak') || str_contains($name, 'santan') || str_contains($name, 'margarin') || str_contains($name, 'mentega') || str_contains($name, 'lemak') || str_contains($name, 'keju') || str_contains($name, 'mayones'); 
+                    });
+                    if ($hasLemak) return 'rendah_lemak';
                 }
-            }
-        }
-
-        // Jika tidak sesuai prioritas, cek yang pertama ada
-        if ($aturanDietMax->isNotEmpty()) {
-            $nutrisi = $aturanDietMax->first()->nutrisi;
-            if ($nutrisi === 'gula') {
-                return 'rendah_gula';
-            } elseif ($nutrisi === 'natrium') {
-                return 'rendah_garam';
-            } elseif ($nutrisi === 'lemak') {
-                return 'rendah_lemak';
             }
         }
 
@@ -275,7 +285,7 @@ class RekomendasiController extends Controller
         
         // Format untuk view
         $menuFormatted = [];
-        foreach (['pagi', 'siang', 'malam'] as $waktu) {
+        foreach (['pagi', 'siang', 'sore'] as $waktu) {
             $menuFormatted[$waktu] = $menuByWaktuMakan->get($waktu, collect());
         }
         

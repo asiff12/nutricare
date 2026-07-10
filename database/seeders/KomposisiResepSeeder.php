@@ -9,135 +9,295 @@ class KomposisiResepSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::table('komposisi_reseps')->insert([
+        DB::table('komposisi_reseps')->truncate();
 
-            // =====================
-            // NASI / BUBUR
-            // =====================
-            [
-                'resep_makanan_id' => 1,
-                'bahan_makanan_id' => 1, // beras
-                'jumlah' => 100,
-                'satuan' => 'gram'
-            ],
-            [
-                'resep_makanan_id' => 2,
-                'bahan_makanan_id' => 1, // beras
-                'jumlah' => 50,
-                'satuan' => 'gram'
-            ],
+        $data = [
+            ['id' => 1, 'resep_makanan_id' => 1, 'bahan_makanan_id' => 1, 'jumlah' => 75, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 2, 'resep_makanan_id' => 2, 'bahan_makanan_id' => 2, 'jumlah' => 55, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 3, 'resep_makanan_id' => 2, 'bahan_makanan_id' => 3, 'jumlah' => 50, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 4, 'resep_makanan_id' => 2, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 5, 'resep_makanan_id' => 3, 'bahan_makanan_id' => 8, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 6, 'resep_makanan_id' => 3, 'bahan_makanan_id' => 3, 'jumlah' => 50, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 7, 'resep_makanan_id' => 3, 'bahan_makanan_id' => 9, 'jumlah' => 20, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 8, 'resep_makanan_id' => 4, 'bahan_makanan_id' => 14, 'jumlah' => 80, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 9, 'resep_makanan_id' => 4, 'bahan_makanan_id' => 3, 'jumlah' => 50, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 10, 'resep_makanan_id' => 4, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 11, 'resep_makanan_id' => 5, 'bahan_makanan_id' => 2, 'jumlah' => 55, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 12, 'resep_makanan_id' => 5, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 13, 'resep_makanan_id' => 6, 'bahan_makanan_id' => 8, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 14, 'resep_makanan_id' => 6, 'bahan_makanan_id' => 3, 'jumlah' => 100, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 15, 'resep_makanan_id' => 6, 'bahan_makanan_id' => 22, 'jumlah' => 200, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 16, 'resep_makanan_id' => 7, 'bahan_makanan_id' => 14, 'jumlah' => 80, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 17, 'resep_makanan_id' => 7, 'bahan_makanan_id' => 3, 'jumlah' => 30, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 18, 'resep_makanan_id' => 7, 'bahan_makanan_id' => 29, 'jumlah' => 1, 'satuan' => 'lembar', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 19, 'resep_makanan_id' => 8, 'bahan_makanan_id' => 2, 'jumlah' => 55, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 20, 'resep_makanan_id' => 8, 'bahan_makanan_id' => 3, 'jumlah' => 50, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 21, 'resep_makanan_id' => 8, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 22, 'resep_makanan_id' => 9, 'bahan_makanan_id' => 14, 'jumlah' => 80, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 23, 'resep_makanan_id' => 9, 'bahan_makanan_id' => 35, 'jumlah' => 20, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 24, 'resep_makanan_id' => 9, 'bahan_makanan_id' => 4, 'jumlah' => 15, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 25, 'resep_makanan_id' => 10, 'bahan_makanan_id' => 34, 'jumlah' => 75, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 26, 'resep_makanan_id' => 10, 'bahan_makanan_id' => 2, 'jumlah' => 20, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 27, 'resep_makanan_id' => 10, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 28, 'resep_makanan_id' => 11, 'bahan_makanan_id' => 2, 'jumlah' => 55, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 29, 'resep_makanan_id' => 11, 'bahan_makanan_id' => 43, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 30, 'resep_makanan_id' => 11, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 31, 'resep_makanan_id' => 12, 'bahan_makanan_id' => 8, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 32, 'resep_makanan_id' => 12, 'bahan_makanan_id' => 3, 'jumlah' => 50, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 33, 'resep_makanan_id' => 12, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 34, 'resep_makanan_id' => 13, 'bahan_makanan_id' => 14, 'jumlah' => 80, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 35, 'resep_makanan_id' => 13, 'bahan_makanan_id' => 40, 'jumlah' => 15, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 36, 'resep_makanan_id' => 13, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 37, 'resep_makanan_id' => 14, 'bahan_makanan_id' => 2, 'jumlah' => 55, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 38, 'resep_makanan_id' => 14, 'bahan_makanan_id' => 15, 'jumlah' => 5, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 39, 'resep_makanan_id' => 14, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 40, 'resep_makanan_id' => 15, 'bahan_makanan_id' => 34, 'jumlah' => 60, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 41, 'resep_makanan_id' => 15, 'bahan_makanan_id' => 2, 'jumlah' => 20, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 42, 'resep_makanan_id' => 15, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 43, 'resep_makanan_id' => 16, 'bahan_makanan_id' => 14, 'jumlah' => 80, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 44, 'resep_makanan_id' => 16, 'bahan_makanan_id' => 4, 'jumlah' => 5, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 45, 'resep_makanan_id' => 17, 'bahan_makanan_id' => 2, 'jumlah' => 55, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 46, 'resep_makanan_id' => 17, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 47, 'resep_makanan_id' => 18, 'bahan_makanan_id' => 14, 'jumlah' => 60, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 48, 'resep_makanan_id' => 18, 'bahan_makanan_id' => 30, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 49, 'resep_makanan_id' => 18, 'bahan_makanan_id' => 3, 'jumlah' => 100, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 50, 'resep_makanan_id' => 18, 'bahan_makanan_id' => 22, 'jumlah' => 200, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 51, 'resep_makanan_id' => 19, 'bahan_makanan_id' => 32, 'jumlah' => 75, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 52, 'resep_makanan_id' => 19, 'bahan_makanan_id' => 35, 'jumlah' => 15, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 53, 'resep_makanan_id' => 19, 'bahan_makanan_id' => 2, 'jumlah' => 20, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 54, 'resep_makanan_id' => 19, 'bahan_makanan_id' => 4, 'jumlah' => 15, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 55, 'resep_makanan_id' => 20, 'bahan_makanan_id' => 2, 'jumlah' => 55, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 56, 'resep_makanan_id' => 20, 'bahan_makanan_id' => 40, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 57, 'resep_makanan_id' => 20, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 58, 'resep_makanan_id' => 21, 'bahan_makanan_id' => 14, 'jumlah' => 80, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 59, 'resep_makanan_id' => 21, 'bahan_makanan_id' => 4, 'jumlah' => 15, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 60, 'resep_makanan_id' => 22, 'bahan_makanan_id' => 34, 'jumlah' => 60, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 61, 'resep_makanan_id' => 22, 'bahan_makanan_id' => 36, 'jumlah' => 10, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 62, 'resep_makanan_id' => 22, 'bahan_makanan_id' => 22, 'jumlah' => 200, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 63, 'resep_makanan_id' => 23, 'bahan_makanan_id' => 2, 'jumlah' => 55, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 64, 'resep_makanan_id' => 23, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 65, 'resep_makanan_id' => 24, 'bahan_makanan_id' => 14, 'jumlah' => 80, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 66, 'resep_makanan_id' => 24, 'bahan_makanan_id' => 40, 'jumlah' => 15, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 67, 'resep_makanan_id' => 24, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 68, 'resep_makanan_id' => 25, 'bahan_makanan_id' => 34, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 69, 'resep_makanan_id' => 25, 'bahan_makanan_id' => 2, 'jumlah' => 20, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 70, 'resep_makanan_id' => 25, 'bahan_makanan_id' => 36, 'jumlah' => 10, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 71, 'resep_makanan_id' => 25, 'bahan_makanan_id' => 22, 'jumlah' => 200, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 72, 'resep_makanan_id' => 26, 'bahan_makanan_id' => 2, 'jumlah' => 55, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 73, 'resep_makanan_id' => 26, 'bahan_makanan_id' => 38, 'jumlah' => 10, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 74, 'resep_makanan_id' => 26, 'bahan_makanan_id' => 27, 'jumlah' => 5, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 75, 'resep_makanan_id' => 26, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 76, 'resep_makanan_id' => 27, 'bahan_makanan_id' => 8, 'jumlah' => 60, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 77, 'resep_makanan_id' => 27, 'bahan_makanan_id' => 31, 'jumlah' => 5, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 78, 'resep_makanan_id' => 27, 'bahan_makanan_id' => 22, 'jumlah' => 200, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 79, 'resep_makanan_id' => 28, 'bahan_makanan_id' => 32, 'jumlah' => 75, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 80, 'resep_makanan_id' => 28, 'bahan_makanan_id' => 2, 'jumlah' => 20, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 81, 'resep_makanan_id' => 28, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 82, 'resep_makanan_id' => 29, 'bahan_makanan_id' => 2, 'jumlah' => 55, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 83, 'resep_makanan_id' => 29, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 84, 'resep_makanan_id' => 30, 'bahan_makanan_id' => 14, 'jumlah' => 80, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 85, 'resep_makanan_id' => 30, 'bahan_makanan_id' => 15, 'jumlah' => 5, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 86, 'resep_makanan_id' => 30, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 87, 'resep_makanan_id' => 31, 'bahan_makanan_id' => 14, 'jumlah' => 80, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 88, 'resep_makanan_id' => 31, 'bahan_makanan_id' => 37, 'jumlah' => 20, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 89, 'resep_makanan_id' => 31, 'bahan_makanan_id' => 40, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 90, 'resep_makanan_id' => 32, 'bahan_makanan_id' => 2, 'jumlah' => 55, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 91, 'resep_makanan_id' => 32, 'bahan_makanan_id' => 43, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 92, 'resep_makanan_id' => 32, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 93, 'resep_makanan_id' => 33, 'bahan_makanan_id' => 8, 'jumlah' => 60, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 94, 'resep_makanan_id' => 33, 'bahan_makanan_id' => 23, 'jumlah' => 10, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 95, 'resep_makanan_id' => 33, 'bahan_makanan_id' => 22, 'jumlah' => 250, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 96, 'resep_makanan_id' => 34, 'bahan_makanan_id' => 5, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 97, 'resep_makanan_id' => 34, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 98, 'resep_makanan_id' => 35, 'bahan_makanan_id' => 10, 'jumlah' => 75, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 99, 'resep_makanan_id' => 35, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 100, 'resep_makanan_id' => 36, 'bahan_makanan_id' => 5, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 101, 'resep_makanan_id' => 36, 'bahan_makanan_id' => 2, 'jumlah' => 20, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 102, 'resep_makanan_id' => 36, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 103, 'resep_makanan_id' => 37, 'bahan_makanan_id' => 10, 'jumlah' => 75, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 104, 'resep_makanan_id' => 37, 'bahan_makanan_id' => 40, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 105, 'resep_makanan_id' => 37, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 106, 'resep_makanan_id' => 38, 'bahan_makanan_id' => 5, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 107, 'resep_makanan_id' => 38, 'bahan_makanan_id' => 38, 'jumlah' => 10, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 108, 'resep_makanan_id' => 38, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 109, 'resep_makanan_id' => 39, 'bahan_makanan_id' => 10, 'jumlah' => 75, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 110, 'resep_makanan_id' => 39, 'bahan_makanan_id' => 2, 'jumlah' => 20, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 111, 'resep_makanan_id' => 39, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 112, 'resep_makanan_id' => 40, 'bahan_makanan_id' => 10, 'jumlah' => 75, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 113, 'resep_makanan_id' => 40, 'bahan_makanan_id' => 2, 'jumlah' => 20, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 114, 'resep_makanan_id' => 40, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 115, 'resep_makanan_id' => 41, 'bahan_makanan_id' => 5, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 116, 'resep_makanan_id' => 41, 'bahan_makanan_id' => 40, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 117, 'resep_makanan_id' => 41, 'bahan_makanan_id' => 4, 'jumlah' => 5, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 118, 'resep_makanan_id' => 42, 'bahan_makanan_id' => 10, 'jumlah' => 75, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 119, 'resep_makanan_id' => 42, 'bahan_makanan_id' => 39, 'jumlah' => 2, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 120, 'resep_makanan_id' => 42, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 121, 'resep_makanan_id' => 43, 'bahan_makanan_id' => 5, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 122, 'resep_makanan_id' => 43, 'bahan_makanan_id' => 3, 'jumlah' => 50, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 123, 'resep_makanan_id' => 43, 'bahan_makanan_id' => 4, 'jumlah' => 5, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 124, 'resep_makanan_id' => 44, 'bahan_makanan_id' => 10, 'jumlah' => 75, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 125, 'resep_makanan_id' => 44, 'bahan_makanan_id' => 40, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 126, 'resep_makanan_id' => 44, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 127, 'resep_makanan_id' => 45, 'bahan_makanan_id' => 5, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 128, 'resep_makanan_id' => 45, 'bahan_makanan_id' => 35, 'jumlah' => 15, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 129, 'resep_makanan_id' => 45, 'bahan_makanan_id' => 4, 'jumlah' => 15, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 130, 'resep_makanan_id' => 46, 'bahan_makanan_id' => 5, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 131, 'resep_makanan_id' => 46, 'bahan_makanan_id' => 3, 'jumlah' => 50, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 132, 'resep_makanan_id' => 46, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 133, 'resep_makanan_id' => 47, 'bahan_makanan_id' => 10, 'jumlah' => 75, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 134, 'resep_makanan_id' => 47, 'bahan_makanan_id' => 40, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 135, 'resep_makanan_id' => 47, 'bahan_makanan_id' => 4, 'jumlah' => 5, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 136, 'resep_makanan_id' => 48, 'bahan_makanan_id' => 5, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 137, 'resep_makanan_id' => 48, 'bahan_makanan_id' => 38, 'jumlah' => 10, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 138, 'resep_makanan_id' => 48, 'bahan_makanan_id' => 27, 'jumlah' => 5, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 139, 'resep_makanan_id' => 48, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 140, 'resep_makanan_id' => 49, 'bahan_makanan_id' => 10, 'jumlah' => 75, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 141, 'resep_makanan_id' => 49, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 142, 'resep_makanan_id' => 50, 'bahan_makanan_id' => 10, 'jumlah' => 75, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 143, 'resep_makanan_id' => 50, 'bahan_makanan_id' => 2, 'jumlah' => 20, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 144, 'resep_makanan_id' => 50, 'bahan_makanan_id' => 29, 'jumlah' => 1, 'satuan' => 'lembar', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 145, 'resep_makanan_id' => 51, 'bahan_makanan_id' => 5, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 146, 'resep_makanan_id' => 51, 'bahan_makanan_id' => 2, 'jumlah' => 20, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 147, 'resep_makanan_id' => 51, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 148, 'resep_makanan_id' => 52, 'bahan_makanan_id' => 5, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 149, 'resep_makanan_id' => 52, 'bahan_makanan_id' => 39, 'jumlah' => 2, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 150, 'resep_makanan_id' => 52, 'bahan_makanan_id' => 3, 'jumlah' => 30, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 151, 'resep_makanan_id' => 52, 'bahan_makanan_id' => 4, 'jumlah' => 5, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 152, 'resep_makanan_id' => 53, 'bahan_makanan_id' => 5, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 153, 'resep_makanan_id' => 53, 'bahan_makanan_id' => 3, 'jumlah' => 50, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 154, 'resep_makanan_id' => 53, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 155, 'resep_makanan_id' => 54, 'bahan_makanan_id' => 10, 'jumlah' => 75, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 156, 'resep_makanan_id' => 54, 'bahan_makanan_id' => 2, 'jumlah' => 20, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 157, 'resep_makanan_id' => 54, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 158, 'resep_makanan_id' => 55, 'bahan_makanan_id' => 5, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 159, 'resep_makanan_id' => 55, 'bahan_makanan_id' => 40, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 160, 'resep_makanan_id' => 55, 'bahan_makanan_id' => 4, 'jumlah' => 5, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 161, 'resep_makanan_id' => 56, 'bahan_makanan_id' => 5, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 162, 'resep_makanan_id' => 56, 'bahan_makanan_id' => 35, 'jumlah' => 15, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 163, 'resep_makanan_id' => 56, 'bahan_makanan_id' => 4, 'jumlah' => 15, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 164, 'resep_makanan_id' => 57, 'bahan_makanan_id' => 10, 'jumlah' => 75, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 165, 'resep_makanan_id' => 57, 'bahan_makanan_id' => 2, 'jumlah' => 20, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 166, 'resep_makanan_id' => 57, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 167, 'resep_makanan_id' => 58, 'bahan_makanan_id' => 10, 'jumlah' => 75, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 168, 'resep_makanan_id' => 58, 'bahan_makanan_id' => 38, 'jumlah' => 10, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 169, 'resep_makanan_id' => 58, 'bahan_makanan_id' => 27, 'jumlah' => 5, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 170, 'resep_makanan_id' => 58, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 171, 'resep_makanan_id' => 59, 'bahan_makanan_id' => 5, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 172, 'resep_makanan_id' => 59, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 173, 'resep_makanan_id' => 60, 'bahan_makanan_id' => 10, 'jumlah' => 75, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 174, 'resep_makanan_id' => 60, 'bahan_makanan_id' => 40, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 175, 'resep_makanan_id' => 60, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 176, 'resep_makanan_id' => 61, 'bahan_makanan_id' => 10, 'jumlah' => 75, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 177, 'resep_makanan_id' => 61, 'bahan_makanan_id' => 3, 'jumlah' => 50, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 178, 'resep_makanan_id' => 61, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 179, 'resep_makanan_id' => 62, 'bahan_makanan_id' => 6, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 180, 'resep_makanan_id' => 62, 'bahan_makanan_id' => 7, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 181, 'resep_makanan_id' => 62, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 182, 'resep_makanan_id' => 63, 'bahan_makanan_id' => 11, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 183, 'resep_makanan_id' => 63, 'bahan_makanan_id' => 12, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 184, 'resep_makanan_id' => 63, 'bahan_makanan_id' => 13, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 185, 'resep_makanan_id' => 63, 'bahan_makanan_id' => 22, 'jumlah' => 200, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 186, 'resep_makanan_id' => 64, 'bahan_makanan_id' => 7, 'jumlah' => 40, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 187, 'resep_makanan_id' => 64, 'bahan_makanan_id' => 20, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 188, 'resep_makanan_id' => 64, 'bahan_makanan_id' => 21, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 189, 'resep_makanan_id' => 64, 'bahan_makanan_id' => 22, 'jumlah' => 200, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 190, 'resep_makanan_id' => 65, 'bahan_makanan_id' => 19, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 191, 'resep_makanan_id' => 65, 'bahan_makanan_id' => 7, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 192, 'resep_makanan_id' => 65, 'bahan_makanan_id' => 18, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 193, 'resep_makanan_id' => 65, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 194, 'resep_makanan_id' => 66, 'bahan_makanan_id' => 24, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 195, 'resep_makanan_id' => 66, 'bahan_makanan_id' => 7, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 196, 'resep_makanan_id' => 66, 'bahan_makanan_id' => 4, 'jumlah' => 5, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 197, 'resep_makanan_id' => 67, 'bahan_makanan_id' => 6, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 198, 'resep_makanan_id' => 67, 'bahan_makanan_id' => 12, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 199, 'resep_makanan_id' => 67, 'bahan_makanan_id' => 13, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 200, 'resep_makanan_id' => 67, 'bahan_makanan_id' => 31, 'jumlah' => 5, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 201, 'resep_makanan_id' => 67, 'bahan_makanan_id' => 22, 'jumlah' => 200, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 202, 'resep_makanan_id' => 68, 'bahan_makanan_id' => 24, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 203, 'resep_makanan_id' => 68, 'bahan_makanan_id' => 6, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 204, 'resep_makanan_id' => 68, 'bahan_makanan_id' => 4, 'jumlah' => 5, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 205, 'resep_makanan_id' => 69, 'bahan_makanan_id' => 42, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 206, 'resep_makanan_id' => 69, 'bahan_makanan_id' => 7, 'jumlah' => 40, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 207, 'resep_makanan_id' => 69, 'bahan_makanan_id' => 22, 'jumlah' => 200, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 208, 'resep_makanan_id' => 70, 'bahan_makanan_id' => 7, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 209, 'resep_makanan_id' => 70, 'bahan_makanan_id' => 20, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 210, 'resep_makanan_id' => 70, 'bahan_makanan_id' => 3, 'jumlah' => 100, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 211, 'resep_makanan_id' => 71, 'bahan_makanan_id' => 12, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 212, 'resep_makanan_id' => 71, 'bahan_makanan_id' => 7, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 213, 'resep_makanan_id' => 71, 'bahan_makanan_id' => 4, 'jumlah' => 5, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 214, 'resep_makanan_id' => 72, 'bahan_makanan_id' => 11, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 215, 'resep_makanan_id' => 72, 'bahan_makanan_id' => 12, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 216, 'resep_makanan_id' => 72, 'bahan_makanan_id' => 22, 'jumlah' => 200, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 217, 'resep_makanan_id' => 73, 'bahan_makanan_id' => 20, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 218, 'resep_makanan_id' => 73, 'bahan_makanan_id' => 7, 'jumlah' => 40, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 219, 'resep_makanan_id' => 73, 'bahan_makanan_id' => 31, 'jumlah' => 5, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 220, 'resep_makanan_id' => 73, 'bahan_makanan_id' => 22, 'jumlah' => 200, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 221, 'resep_makanan_id' => 74, 'bahan_makanan_id' => 7, 'jumlah' => 40, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 222, 'resep_makanan_id' => 74, 'bahan_makanan_id' => 47, 'jumlah' => 40, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 223, 'resep_makanan_id' => 74, 'bahan_makanan_id' => 48, 'jumlah' => 20, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 224, 'resep_makanan_id' => 74, 'bahan_makanan_id' => 22, 'jumlah' => 200, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 225, 'resep_makanan_id' => 75, 'bahan_makanan_id' => 26, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 226, 'resep_makanan_id' => 75, 'bahan_makanan_id' => 7, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 227, 'resep_makanan_id' => 75, 'bahan_makanan_id' => 27, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 228, 'resep_makanan_id' => 76, 'bahan_makanan_id' => 6, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 229, 'resep_makanan_id' => 76, 'bahan_makanan_id' => 7, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 230, 'resep_makanan_id' => 76, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 231, 'resep_makanan_id' => 77, 'bahan_makanan_id' => 24, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 232, 'resep_makanan_id' => 77, 'bahan_makanan_id' => 7, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 233, 'resep_makanan_id' => 77, 'bahan_makanan_id' => 4, 'jumlah' => 5, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 234, 'resep_makanan_id' => 78, 'bahan_makanan_id' => 7, 'jumlah' => 40, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 235, 'resep_makanan_id' => 78, 'bahan_makanan_id' => 21, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 236, 'resep_makanan_id' => 78, 'bahan_makanan_id' => 19, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 237, 'resep_makanan_id' => 78, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 238, 'resep_makanan_id' => 79, 'bahan_makanan_id' => 41, 'jumlah' => 80, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 239, 'resep_makanan_id' => 79, 'bahan_makanan_id' => 3, 'jumlah' => 50, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 240, 'resep_makanan_id' => 79, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 241, 'resep_makanan_id' => 80, 'bahan_makanan_id' => 11, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 242, 'resep_makanan_id' => 80, 'bahan_makanan_id' => 12, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 243, 'resep_makanan_id' => 80, 'bahan_makanan_id' => 13, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 244, 'resep_makanan_id' => 80, 'bahan_makanan_id' => 22, 'jumlah' => 200, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 245, 'resep_makanan_id' => 81, 'bahan_makanan_id' => 24, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 246, 'resep_makanan_id' => 81, 'bahan_makanan_id' => 7, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 247, 'resep_makanan_id' => 81, 'bahan_makanan_id' => 4, 'jumlah' => 5, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 248, 'resep_makanan_id' => 82, 'bahan_makanan_id' => 42, 'jumlah' => 40, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 249, 'resep_makanan_id' => 82, 'bahan_makanan_id' => 11, 'jumlah' => 40, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 250, 'resep_makanan_id' => 82, 'bahan_makanan_id' => 7, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 251, 'resep_makanan_id' => 82, 'bahan_makanan_id' => 22, 'jumlah' => 200, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 252, 'resep_makanan_id' => 83, 'bahan_makanan_id' => 17, 'jumlah' => 60, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 253, 'resep_makanan_id' => 83, 'bahan_makanan_id' => 16, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 254, 'resep_makanan_id' => 83, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 255, 'resep_makanan_id' => 84, 'bahan_makanan_id' => 6, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 256, 'resep_makanan_id' => 84, 'bahan_makanan_id' => 12, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 257, 'resep_makanan_id' => 84, 'bahan_makanan_id' => 4, 'jumlah' => 5, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 258, 'resep_makanan_id' => 85, 'bahan_makanan_id' => 7, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 259, 'resep_makanan_id' => 85, 'bahan_makanan_id' => 20, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 260, 'resep_makanan_id' => 85, 'bahan_makanan_id' => 4, 'jumlah' => 5, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 261, 'resep_makanan_id' => 86, 'bahan_makanan_id' => 7, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 262, 'resep_makanan_id' => 86, 'bahan_makanan_id' => 20, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 263, 'resep_makanan_id' => 86, 'bahan_makanan_id' => 13, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 264, 'resep_makanan_id' => 86, 'bahan_makanan_id' => 4, 'jumlah' => 5, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 265, 'resep_makanan_id' => 87, 'bahan_makanan_id' => 12, 'jumlah' => 60, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 266, 'resep_makanan_id' => 87, 'bahan_makanan_id' => 6, 'jumlah' => 40, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 267, 'resep_makanan_id' => 87, 'bahan_makanan_id' => 3, 'jumlah' => 100, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 268, 'resep_makanan_id' => 88, 'bahan_makanan_id' => 44, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 269, 'resep_makanan_id' => 88, 'bahan_makanan_id' => 45, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 270, 'resep_makanan_id' => 88, 'bahan_makanan_id' => 46, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 271, 'resep_makanan_id' => 88, 'bahan_makanan_id' => 31, 'jumlah' => 5, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 272, 'resep_makanan_id' => 88, 'bahan_makanan_id' => 22, 'jumlah' => 200, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 273, 'resep_makanan_id' => 89, 'bahan_makanan_id' => 24, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 274, 'resep_makanan_id' => 89, 'bahan_makanan_id' => 7, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 275, 'resep_makanan_id' => 89, 'bahan_makanan_id' => 4, 'jumlah' => 5, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 276, 'resep_makanan_id' => 90, 'bahan_makanan_id' => 25, 'jumlah' => 50, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 277, 'resep_makanan_id' => 90, 'bahan_makanan_id' => 4, 'jumlah' => 5, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 278, 'resep_makanan_id' => 91, 'bahan_makanan_id' => 7, 'jumlah' => 40, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 279, 'resep_makanan_id' => 91, 'bahan_makanan_id' => 21, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 280, 'resep_makanan_id' => 91, 'bahan_makanan_id' => 19, 'jumlah' => 30, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 281, 'resep_makanan_id' => 91, 'bahan_makanan_id' => 4, 'jumlah' => 10, 'satuan' => 'ml', 'created_at' => now(), 'updated_at' => now()],
+            ['id' => 282, 'resep_makanan_id' => 92, 'bahan_makanan_id' => 28, 'jumlah' => 10, 'satuan' => 'gram', 'created_at' => now(), 'updated_at' => now()],
+        ];
 
-            // =====================
-            // PAGI
-            // =====================
-            [
-                'resep_makanan_id' => 3,
-                'bahan_makanan_id' => 2, // telur
-                'jumlah' => 1,
-                'satuan' => 'porsi'
-            ],
-            [
-                'resep_makanan_id' => 3,
-                'bahan_makanan_id' => 12, // jagung
-                'jumlah' => 20,
-                'satuan' => 'gram'
-            ],
-
-            [
-                'resep_makanan_id' => 4,
-                'bahan_makanan_id' => 4, // tahu
-                'jumlah' => 100,
-                'satuan' => 'gram'
-            ],
-
-            [
-                'resep_makanan_id' => 5,
-                'bahan_makanan_id' => 6, // sawi putih
-                'jumlah' => 50,
-                'satuan' => 'gram'
-            ],
-            [
-                'resep_makanan_id' => 5,
-                'bahan_makanan_id' => 15, // minyak
-                'jumlah' => 5,
-                'satuan' => 'ml'
-            ],
-
-            [
-                'resep_makanan_id' => 6,
-                'bahan_makanan_id' => 7, // jeruk
-                'jumlah' => 1,
-                'satuan' => 'porsi'
-            ],
-
-            // =====================
-            // SIANG
-            // =====================
-            [
-                'resep_makanan_id' => 7,
-                'bahan_makanan_id' => 3, // ayam
-                'jumlah' => 100,
-                'satuan' => 'gram'
-            ],
-
-            [
-                'resep_makanan_id' => 8,
-                'bahan_makanan_id' => 5, // tempe
-                'jumlah' => 100,
-                'satuan' => 'gram'
-            ],
-
-            [
-                'resep_makanan_id' => 9,
-                'bahan_makanan_id' => 8, // kacang merah
-                'jumlah' => 50,
-                'satuan' => 'gram'
-            ],
-
-            [
-                'resep_makanan_id' => 10,
-                'bahan_makanan_id' => 9, // kangkung
-                'jumlah' => 50,
-                'satuan' => 'gram'
-            ],
-
-            [
-                'resep_makanan_id' => 11,
-                'bahan_makanan_id' => 10, // lengkeng
-                'jumlah' => 100,
-                'satuan' => 'gram'
-            ],
-
-            // =====================
-            // MALAM
-            // =====================
-            [
-                'resep_makanan_id' => 12,
-                'bahan_makanan_id' => 11, // ikan
-                'jumlah' => 100,
-                'satuan' => 'gram'
-            ],
-
-            [
-                'resep_makanan_id' => 13,
-                'bahan_makanan_id' => 12, // jagung
-                'jumlah' => 50,
-                'satuan' => 'gram'
-            ],
-
-            [
-                'resep_makanan_id' => 14,
-                'bahan_makanan_id' => 13, // kacang panjang
-                'jumlah' => 50,
-                'satuan' => 'gram'
-            ],
-
-            [
-                'resep_makanan_id' => 15,
-                'bahan_makanan_id' => 14, // rambutan
-                'jumlah' => 100,
-                'satuan' => 'gram'
-            ],
-        ]);
+        foreach (array_chunk($data, 100) as $chunk) {
+            DB::table('komposisi_reseps')->insert($chunk);
+        }
     }
 }
