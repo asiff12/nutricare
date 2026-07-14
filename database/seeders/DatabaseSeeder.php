@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             BahanMakananSeeder::class,
             NutrisiBahanSeeder::class,
             ResepMakananSeeder::class,
+            ResepJadwalSeeder::class,
             KomposisiResepSeeder::class,
             BahanSubstitusiSeeder::class,
             BahanSubstitusiNormalizeSeeder::class,
